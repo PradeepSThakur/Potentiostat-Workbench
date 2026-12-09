@@ -1,0 +1,10 @@
+{
+  "name": "wearable-sweat-bi-potentiostat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Wearable Sweat Bi-Potentiostat Workbench (XIAO ESP32-S3 + OPA4197ID + ADS1115)",
+  "scripts": {
+    "test": "node --test tests/physics.test.js",
+    "build": "node scripts/build-singlefile.js"
+  }
+}
