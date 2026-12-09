@@ -1,0 +1,33 @@
+name: Physics Tests & Single-File Build CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Syntax-check JS modules
+        run: |
+          for f in js/*.js; do
+            echo "Checking $f"
+            node -c "$f"
+          done
+
+      - name: Run automated physics & regression tests
+        run: npm test
+
+      - name: Verify single-file bundle builds cleanly
+        run: npm run build
